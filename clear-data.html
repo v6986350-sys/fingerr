@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Clear Data</title>
+</head>
+<body>
+<h1>Очистка данных FingerBank</h1>
+<button onclick="clearData()" style="padding:20px 40px;font-size:18px;background:#ef4444;color:white;border:none;border-radius:10px;cursor:pointer">🗑️ Удалить все аккаунты</button>
+<p id="status"></p>
+<script>
+function clearData() {
+  localStorage.removeItem('fb_users');
+  localStorage.removeItem('fb_msgs');
+  localStorage.removeItem('fb_tx');
+  localStorage.removeItem('fb_posts');
+  localStorage.removeItem('fb_uid');
+  document.getElementById('status').textContent = '✅ Все данные удалены! Перезагрузите страницу.';
+  document.getElementById('status').style.color = '#10b981';
+  document.getElementById('status').style.fontSize = '18px';
+  document.getElementById('status').style.marginTop = '20px';
+}
+</script>
+</body>
+</html>

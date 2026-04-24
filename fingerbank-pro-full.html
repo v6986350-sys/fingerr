@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>FingerBank Pro</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #0f0f1a;
+  --bg-sec: #1a1a2e;
+  --card: #1f1f35;
+  --card-light: #2a2a45;
+  --primary: #7c3aed;
+  --primary-dark: #5b21b6;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --text: #ffffff;
+  --text-dim: #9ca3af;
+  --border: #3f3f5f;
+  --gradient: linear-gradient(135deg, #7c3aed, #4c1d95);
+  --gradient-gold: linear-gradient(135deg, #f59e0b, #d97706);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: calc(70px + var(--safe-bottom));
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+/* Auth Screen */
+.auth-container {
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--gradient);
+}
+
+.auth-logo {
+  font-size: 80px;
+  margin-bottom: 16px;
+}
+
+.auth-title {
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.auth-tab.active {
+  background: rgba(255,255,255,0.25);
+  transform: scale(1.02);
+}
+
+.auth-form {
+  display: none;
+}
+
+.auth-form.active {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fields & Inputs */
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-light);
+  color: var(--text);
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.2);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(124,58,237,0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success), #059669);
+  color: white;
+  box-shadow: 0 4px 15px rgba(16,185,129,0.4);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+  color: white;
+}
+
+.btn-small {
+  width: auto;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--bg-sec);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.header-btn:active {
+  transform: scale(0.9);
+}
+
+/* Balance Card */
+.balance-card {
+  margin: 20px;
+  padding: 24px;
+  background: var(--gradient);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.balance-value {
+  font-size: 42px;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.balance-code {
+  margin-top: 12px;
+  font-size: 14px;
+  background: rgba(0,0,0,0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Actions */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 24px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  background: var(--card-light);
+}
+
+.action-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.action-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Section */
+.section {
+  padding: 0 20px 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Cards List */
+#cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-item {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.card-number {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.card-balance {
+  font-size: 14px;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Operations */
+#ops-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.op-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 12px;
+}
+
+.op-icon {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-light);
+  border-radius: 10px;
+}
+
+.op-info {
+  flex: 1;
+}
+
+.op-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.op-date {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.op-amount {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.op-amount.in { color: var(--success); }
+.op-amount.out { color: var(--danger); }
+
+/* Admin Panel */
+.admin-panel {
+  margin: 0 20px 20px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 2px solid var(--warning);
+}
+
+.admin-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--warning);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.admin-user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-user:last-child {
+  border-bottom: none;
+}
+
+.admin-user-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.admin-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-btn-give {
+  background: var(--success);
+  color: white;
+}
+
+.admin-btn-remove {
+  background: var(--danger);
+  color: white;
+}
+
+.admin-btn-bonus {
+  background: var(--warning);
+  color: black;
+  font-size: 11px;
+}
+
+/* Posts */
+.create-post {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.create-post textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sec);
+  color: var(--text);
+  font-size: 15px;
+  resize: none;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.create-post input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sec);
+  color: var(--text);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.post {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.post-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.post-user {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.post-time {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.post-text {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  max-height: 300px;
+  object-fit: cover;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.post-action {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg-sec);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.post-action:active {
+  transform: scale(0.95);
+}
+
+.post-action.liked {
+  color: var(--danger);
+  background: rgba(239,68,68,0.1);
+}
+
+/* Comments */
+.comments {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.comments.show {
+  display: block;
+  animation: fadeIn 0.3s;
+}
+
+.comment {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
+
+.comment-user {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.comment-text {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-sec);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Chat */
+#chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.chat-item:active {
+  transform: scale(0.98);
+  background: var(--card-light);
+}
+
+.chat-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.chat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-preview {
+  font-size: 13px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Chat View */
+.chat-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+}
+
+.chat-view.active {
+  display: flex;
+}
+
+.chat-view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-sec);
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-view-back {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.chat-view-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.chat-view-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.chat-view-code {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.message.sent {
+  align-self: flex-end;
+  background: var(--gradient);
+  border-bottom-right-radius: 4px;
+}
+
+.message.received {
+  align-self: flex-start;
+  background: var(--card);
+  border-bottom-left-radius: 4px;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.message-media {
+  max-width: 100%;
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.message-media img,
+.message-media video {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 10px;
+  display: block;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg-sec);
+  border-top: 1px solid var(--border);
+  padding-bottom: calc(12px + var(--safe-bottom));
+  align-items: center;
+}
+
+.chat-input-field {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.chat-send-btn {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chat-media-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Global Chat */
+.global-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Search */
+.search-box {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+
+.search-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.search-info {
+  flex: 1;
+}
+
+.search-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.search-code {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Casino */
+.slots-container {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.slot {
+  width: 70px;
+  height: 90px;
+  background: var(--bg-sec);
+  border: 3px solid var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.slot-result {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  min-height: 28px;
+}
+
+.slot-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.game-btn {
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.game-btn:active {
+  transform: scale(0.95);
+}
+
+.game-emoji {
+  font-size: 36px;
+}
+
+.game-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+#game-area {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 16px;
+  min-height: 150px;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--bg-sec);
+  border-top: 1px solid var(--border);
+  padding-bottom: var(--safe-bottom);
+  z-index: 150;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn.active {
+  color: var(--primary);
+}
+
+.nav-btn:active {
+  transform: scale(0.9);
+}
+
+.nav-icon {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+}
+
+.modal-backdrop.active {
+  display: flex;
+  animation: fadeIn 0.3s;
+}
+
+.modal {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.modal-text {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.code-box {
+  background: var(--bg-sec);
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 2px dashed var(--primary);
+}
+
+.code-display {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: var(--primary);
+}
+
+/* Confirm Modal */
+.confirm-modal {
+  text-align: center;
+}
+
+.confirm-modal .confirm-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.confirm-modal .confirm-message {
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.confirm-btn-yes {
+  background: var(--danger);
+  color: white;
+}
+
+.confirm-btn-no {
+  background: var(--card-light);
+  color: var(--text);
+}
+
+.confirm-btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.confirm-btn-primary {
+  background: var(--gradient);
+  color: white;
+}
+
+/* Input Modal */
+.input-modal {
+  text-align: left;
+}
+
+.input-modal .input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.input-modal .input-field {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-sec);
+  color: var(--text);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.input-modal .input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--card);
+  padding: 14px 28px;
+  border-radius: 14px;
+  z-index: 400;
+  transition: transform 0.3s;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast.success {
+  background: var(--success);
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+/* Screens */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* Badge */
+.post-badge {
+  font-size: 12px;
+}
+
+.badge-vortex { color: #ef4444; }
+.badge-admiral { color: #3b82f6; }
+.badge-roomybass { color: #10b981; }
+.badge-admin { color: #f59e0b; }
+</style>
+</head>
+<body>
+<div class="app">
+<div id="toast" class="toast"></div>
+
+<!-- Auth Screen -->
+<div id="auth-screen" class="screen active">
+<div class="auth-container">
+<div class="auth-logo">🖐️</div>
+<div class="auth-title">FingerBank Pro</div>
+<div class="auth-tabs">
+<button class="auth-tab active" onclick="authSwitch('login')">Вход</button>
+<button class="auth-tab" onclick="authSwitch('register')">Регистрация</button>
+</div>
+<form id="login-form" class="auth-form active" onsubmit="login(event)">
+<div class="field">
+<label>Код доступа</label>
+<input class="input" type="text" id="login-code" placeholder="6 цифр" maxlength="6" style="text-align:center;font-size:20px;letter-spacing:4px" required>
+</div>
+<div class="field">
+<label>Пароль</label>
+<input class="input" type="password" id="login-pass" placeholder="Пароль" required>
+</div>
+<button type="submit" class="btn btn-primary">Войти</button>
+</form>
+<form id="register-form" class="auth-form" onsubmit="register(event)">
+<div class="field">
+<label>Имя пользователя</label>
+<input class="input" type="text" id="reg-name" placeholder="Придумайте имя" required>
+</div>
+<div class="field">
+<label>Пароль</label>
+<input class="input" type="password" id="reg-pass" placeholder="Минимум 4 символа" minlength="4" required>
+</div>
+<div class="field">
+<label>Повтор пароля</label>
+<input class="input" type="password" id="reg-pass2" placeholder="Повторите пароль" required>
+</div>
+<button type="submit" class="btn btn-success" style="margin-top:16px">Создать аккаунт</button>
+</form>
+</div>
+</div>
+
+<!-- Code Modal -->
+<div id="code-modal" class="modal-backdrop">
+<div class="modal">
+<div style="font-size:50px;margin-bottom:12px">🎉</div>
+<div class="modal-title">Аккаунт создан!</div>
+<div class="modal-text">Сохраните код доступа. Без него не войдёте!</div>
+<div class="code-box">
+<div class="code-display" id="code-display">000000</div>
+</div>
+<button class="btn btn-primary" onclick="closeCodeModal()">Понятно</button>
+</div>
+</div>
+
+<!-- Main App -->
+<div id="main-screen" class="screen">
+<div class="header">
+<div class="header-title">🏦 FingerBank</div>
+<button class="header-btn" onclick="logout()">🚪</button>
+</div>
+
+<div class="balance-card">
+<div class="balance-label">Общий баланс</div>
+<div class="balance-value"><span id="balance">0</span> 🖐️</div>
+<div class="balance-code">🔑 Код: <span id="user-code">000000</span></div>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel" class="admin-panel" style="display:none"></div>
+
+<div class="actions">
+<button class="action-btn" onclick="openModal('transfer')">
+<span class="action-icon">💸</span>
+<span class="action-label">Перевод</span>
+</button>
+<button class="action-btn" onclick="createCard()">
+<span class="action-icon">💳</span>
+<span class="action-label">Карта</span>
+</button>
+<button class="action-btn" onclick="switchNav('wall')">
+<span class="action-icon">📝</span>
+<span class="action-label">Стена</span>
+</button>
+<button class="action-btn" onclick="switchNav('casino')">
+<span class="action-icon">🎰</span>
+<span class="action-label">Казино</span>
+</button>
+</div>
+
+<div class="section">
+<div class="section-header">
+<div class="section-title">💳 Карты</div>
+</div>
+<div id="cards-list"></div>
+</div>
+
+<div class="section">
+<div class="section-header">
+<div class="section-title">📊 История операций</div>
+</div>
+<div id="ops-list"></div>
+</div>
+
+<!-- Wall Section -->
+<div id="wall-section" class="section" style="display:none">
+<div class="section-header">
+<div class="section-title">📝 Стена</div>
+</div>
+<div class="create-post">
+<textarea id="post-text" placeholder="Что нового?" rows="3"></textarea>
+<input type="text" id="post-image" placeholder="🖼️ URL картинки (необязательно)">
+<button class="btn btn-primary" onclick="createPost()">Опубликовать</button>
+</div>
+<div id="wall-posts"></div>
+</div>
+
+<!-- Chat Section -->
+<div id="chat-section" class="section" style="display:none">
+<div class="section-header">
+<div class="section-title">💬 Сообщения</div>
+</div>
+<div style="font-size:12px;color:var(--text-dim);margin-bottom:14px">Нажмите чтобы написать</div>
+<div id="chat-list"></div>
+</div>
+
+<!-- Global Chat Section -->
+<div id="global-chat-section" class="section" style="display:none">
+<div class="section-header">
+<div class="section-title">🌍 Общий чат</div>
+</div>
+<div class="global-chat-messages" id="global-chat-messages"></div>
+<div class="chat-input-bar">
+<button class="chat-media-btn" onclick="document.getElementById('global-chat-photo').click()">📷</button>
+<button class="chat-media-btn" onclick="document.getElementById('global-chat-video').click()">🎥</button>
+<input type="file" id="global-chat-photo" accept="image/*" style="display:none" onchange="sendGlobalMedia(this,'image')">
+<input type="file" id="global-chat-video" accept="video/*" style="display:none" onchange="sendGlobalMedia(this,'video')">
+<input class="chat-input-field" id="global-chat-input" placeholder="Сообщение..." onkeypress="if(event.key==='Enter')sendGlobalMessage()">
+<button class="chat-send-btn" onclick="sendGlobalMessage()">➤</button>
+</div>
+</div>
+
+<!-- Search Section -->
+<div id="search-section" class="section" style="display:none">
+<div class="section-header">
+<div class="section-title">🔍 Поиск пользователей</div>
+</div>
+<div class="search-box">
+<input class="search-input" id="search-input" placeholder="Имя или код..." oninput="searchUsers(this.value)">
+</div>
+<div id="search-results"></div>
+</div>
+
+<!-- Casino Section -->
+<div id="casino-section" class="section" style="display:none">
+<div class="section-header">
+<div class="section-title">🎰 Казино</div>
+</div>
+<div class="balance-card" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:20px">
+<div class="balance-label">Баланс в казино</div>
+<div class="balance-value"><span id="casino-balance">0</span> 🖐️</div>
+</div>
+<div class="slots-container">
+<div style="font-size:16px;font-weight:700;margin-bottom:12px">🎰 Слоты</div>
+<div class="slots">
+<div class="slot" id="slot1">🍒</div>
+<div class="slot" id="slot2">🍋</div>
+<div class="slot" id="slot3">🍇</div>
+</div>
+<div class="slot-result" id="slot-result"></div>
+<div class="slot-buttons">
+<button class="btn btn-success btn-small" onclick="spin(10)">10 🖐️</button>
+<button class="btn btn-success btn-small" onclick="spin(50)">50 🖐️</button>
+<button class="btn btn-primary btn-small" onclick="spin(100)">100 🖐️</button>
+</div>
+</div>
+<div class="section-header" style="margin-top:24px">
+<div class="section-title">🎲 Мини-игры</div>
+</div>
+<div class="games-grid">
+<button class="game-btn" onclick="playGame('coin')">
+<span class="game-emoji">🪙</span>
+<span class="game-name">Орел/Решка</span>
+</button>
+<button class="game-btn" onclick="playGame('dice')">
+<span class="game-emoji">🎲</span>
+<span class="game-name">Кости</span>
+</button>
+<button class="game-btn" onclick="playGame('guess')">
+<span class="game-emoji">❓</span>
+<span class="game-name">Число 1-10</span>
+</button>
+<button class="game-btn" onclick="playGame('color')">
+<span class="game-emoji">🎨</span>
+<span class="game-name">Цвет</span>
+</button>
+</div>
+<div id="game-area"></div>
+</div>
+</div>
+
+<!-- Chat View -->
+<div id="chat-view" class="chat-view">
+<div class="chat-view-header">
+<button class="chat-view-back" onclick="closeChatView()">←</button>
+<div class="chat-view-avatar">👤</div>
+<div style="flex:1">
+<div class="chat-view-name" id="chat-view-name"></div>
+<div class="chat-view-code" id="chat-view-code"></div>
+</div>
+</div>
+<div class="chat-messages" id="chat-messages"></div>
+<div class="chat-input-bar">
+<input class="chat-input-field" id="chat-input" placeholder="Сообщение..." onkeypress="if(event.key==='Enter')sendMessage()">
+<button class="chat-send-btn" onclick="sendMessage()">➤</button>
+</div>
+</div>
+
+<!-- Transfer Modal -->
+<div id="transfer-modal" class="modal-backdrop">
+<div class="modal">
+<div class="section-header" style="margin-bottom:16px">
+<div class="modal-title" style="margin:0">💸 Перевод</div>
+<button onclick="closeModal('transfer')" style="background:transparent;border:none;font-size:24px;color:var(--text);cursor:pointer">✕</button>
+</div>
+<div class="field">
+<label>Кому (код доступа)</label>
+<input class="input" type="text" id="transfer-to" placeholder="6 цифр" maxlength="6" style="text-align:center;font-size:22px;letter-spacing:5px">
+</div>
+<div class="field">
+<label>Сумма перевода</label>
+<input class="input" type="number" id="transfer-amount" placeholder="0" min="1">
+</div>
+<button class="btn btn-primary" onclick="doTransfer()">Перевести</button>
+</div>
+</div>
+
+<!-- Admin Confirm Modal -->
+<div id="admin-confirm-modal" class="modal-backdrop">
+<div class="modal confirm-modal">
+<div class="confirm-title" id="confirm-title">Подтверждение</div>
+<div class="confirm-message" id="confirm-message">Вы уверены?</div>
+<div class="confirm-buttons">
+<button class="confirm-btn confirm-btn-yes" id="confirm-yes-btn">Да</button>
+<button class="confirm-btn confirm-btn-no" onclick="closeConfirmModal()">Нет</button>
+</div>
+</div>
+</div>
+
+<!-- Admin Input Modal -->
+<div id="admin-input-modal" class="modal-backdrop">
+<div class="modal input-modal">
+<div class="modal-title" id="input-title">Ввод</div>
+<label class="input-label" id="input-label">Введите значение</label>
+<input class="input-field" id="input-field" type="text">
+<div class="confirm-buttons">
+<button class="confirm-btn confirm-btn-success" id="input-confirm-btn">OK</button>
+<button class="confirm-btn confirm-btn-no" onclick="closeInputModal()">Отмена</button>
+</div>
+</div>
+</div>
+
+<!-- Promo Modal -->
+<div id="promo-modal" class="modal-backdrop">
+<div class="modal">
+<div style="font-size:50px;margin-bottom:12px">🎫</div>
+<div class="modal-title">Промокод!</div>
+<div class="code-box">
+<div class="code-display" id="promo-code-display"></div>
+</div>
+<div class="modal-text" id="promo-amount"></div>
+<button class="btn btn-primary" onclick="closeModal('promo')">Забрать</button>
+</div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav" id="bottom-nav" style="display:none">
+<button class="nav-btn active" onclick="switchNav('home')">
+<span class="nav-icon">🏠</span>
+<span class="nav-label">Главная</span>
+</button>
+<button class="nav-btn" onclick="switchNav('wall')">
+<span class="nav-icon">📝</span>
+<span class="nav-label">Стена</span>
+</button>
+<button class="nav-btn" onclick="switchNav('global')">
+<span class="nav-icon">🌍</span>
+<span class="nav-label">Чат</span>
+</button>
+<button class="nav-btn" onclick="switchNav('search')">
+<span class="nav-icon">🔍</span>
+<span class="nav-label">Поиск</span>
+</button>
+<button class="nav-btn" onclick="switchNav('casino')">
+<span class="nav-icon">🎰</span>
+<span class="nav-label">Казино</span>
+</button>
+</div>
+</div>
+
+<script>
+// API Configuration
+const API_URL = ''; // Относительный путь к API (работает на том же домене)
+
+// Database
+let user = null, chatTarget = null, poll = null;
+let userCards = [];
+
+// API Helpers
+const api = async (endpoint, options = {}) => {
+  try {
+    const res = await fetch(API_URL + endpoint, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Ошибка');
+    return data;
+  } catch (err) {
+    console.error('API Error:', err);
+    toast('Ошибка соединения: ' + err.message, 'error');
+    return null;
+  }
+};
+
+// Local helpers (only for UI)
+const genId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
+const genCard = () => Array(4).fill(0).map(() => Math.floor(1000 + Math.random() * 9000)).join(' ');
+const bal = (u) => (u?.cards || userCards).reduce((sum, c) => sum + (c.balance || 0), 0);
+
+// Badges
+const getBadge = (u) => {
+  if (u.name === 'Vortex') return '<span class="post-badge badge-vortex">🔴✓</span>';
+  if (u.name === 'Admiral') return '<span class="post-badge badge-admiral">🔵✓</span>';
+  if (u.name === 'Roomybass') return '<span class="post-badge badge-roomybass">🟢✓</span>';
+  if (u.badge === 'admin') return '<span class="post-badge badge-admin">⭐</span>';
+  if (u.badge === 'vortex') return '<span class="post-badge badge-vortex">🔴✓</span>';
+  if (u.badge === 'admiral') return '<span class="post-badge badge-admiral">🔵✓</span>';
+  if (u.badge === 'roomybass') return '<span class="post-badge badge-roomybass">🟢✓</span>';
+  if (u.badge) return '<span class="post-badge badge-admin">⭐</span>';
+  return '';
+};
+
+// Toast
+const toast = (msg, type = 'info') => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + type + ' show';
+  setTimeout(() => el.classList.remove('show'), 2500);
+};
+
+// Auto-login
+async function checkSession() {
+  const id = localStorage.getItem('fb_uid');
+  if (id) {
+    const data = await api('/api/users/' + id);
+    if (data) {
+      user = data;
+      user.cards = [];
+      await loadUserCards();
+      showApp();
+      return true;
+    }
+  }
+  return false;
+}
+
+window.addEventListener('load', checkSession);
+
+// Auth
+function authSwitch(type) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(type + '-form').classList.add('active');
+}
+
+async function login(e) {
+  e.preventDefault();
+  const code = document.getElementById('login-code').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  
+  const data = await api('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ code, pass })
+  });
+  
+  if (data) {
+    user = data;
+    user.cards = []; // Will be loaded
+    localStorage.setItem('fb_uid', user.id);
+    await loadUserCards();
+    showApp();
+    toast('С возвращением! 👋', 'success');
+  }
+}
+
+async function register(e) {
+  e.preventDefault();
+  const name = document.getElementById('reg-name').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  
+  if (name.length < 2) {
+    toast('Имя минимум 2 символа', 'error');
+    return;
+  }
+  if (pass.length < 4) {
+    toast('Пароль минимум 4 символа', 'error');
+    return;
+  }
+  if (pass !== pass2) {
+    toast('Пароли не совпадают', 'error');
+    return;
+  }
+  
+  const data = await api('/api/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({ name, pass })
+  });
+  
+  if (data) {
+    user = data;
+    user.cards = [];
+    localStorage.setItem('fb_uid', user.id);
+    await loadUserCards();
+    showApp();
+    showCode(user.code);
+    toast('+1000 🖐️ на счёт!', 'success');
+  }
+}
+
+function showCode(code) {
+  document.getElementById('code-display').textContent = code;
+  document.getElementById('code-modal').classList.add('active');
+}
+
+function closeCodeModal() {
+  document.getElementById('code-modal').classList.remove('active');
+}
+
+function showApp() {
+  document.getElementById('auth-screen').classList.remove('active');
+  document.getElementById('main-screen').classList.add('active');
+  document.getElementById('bottom-nav').style.display = 'flex';
+  updateAll();
+  startPoll();
+}
+
+async function logout() {
+  localStorage.removeItem('fb_uid');
+  user = null;
+  userCards = [];
+  stopPoll();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('auth-screen').classList.add('active');
+  document.getElementById('bottom-nav').style.display = 'none';
+}
+
+async function loadUserCards() {
+  if (!user) return;
+  const cards = await api('/api/cards/' + user.id);
+  if (cards) {
+    userCards = cards;
+    user.cards = cards;
+  }
+}
+  
+// Modal helpers
+function openModal(id) {
+  document.getElementById(id + '-modal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id + '-modal').classList.remove('active');
+}
+
+// Navigation
+function switchNav(screen) {
+  // Hide all sections
+  document.getElementById('wall-section').style.display = 'none';
+  document.getElementById('chat-section').style.display = 'none';
+  document.getElementById('global-chat-section').style.display = 'none';
+  document.getElementById('search-section').style.display = 'none';
+  document.getElementById('casino-section').style.display = 'none';
+  
+  // Hide cards and ops by default
+  document.getElementById('cards-list').parentElement.style.display = 'none';
+  document.getElementById('ops-list').parentElement.style.display = 'none';
+  document.getElementById('balance').parentElement.parentElement.style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'none';
+  
+  // Show based on screen
+  if (screen === 'home') {
+    document.getElementById('cards-list').parentElement.style.display = 'block';
+    document.getElementById('ops-list').parentElement.style.display = 'block';
+    document.getElementById('balance').parentElement.parentElement.style.display = 'block';
+    if (user.name === 'Vortex' || user.name === 'Roomybass' || user.badge) {
+      document.getElementById('admin-panel').style.display = 'block';
+    }
+  } else if (screen === 'wall') {
+    document.getElementById('wall-section').style.display = 'block';
+    loadWall();
+  } else if (screen === 'global') {
+    document.getElementById('global-chat-section').style.display = 'block';
+    loadGlobalChat();
+  } else if (screen === 'search') {
+    document.getElementById('search-section').style.display = 'block';
+    searchUsers('');
+  } else if (screen === 'casino') {
+    document.getElementById('casino-section').style.display = 'block';
+    document.getElementById('casino-balance').textContent = bal(user);
+  }
+  
+  // Update nav buttons
+  document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+    const screens = ['home', 'wall', 'global', 'search', 'casino'];
+    btn.classList.toggle('active', screens[idx] === screen);
+  });
+}
+
+// Update UI
+async function updateAll() {
+  if (!user) return;
+  
+  // Load fresh data from server
+  await loadUserCards();
+  
+  document.getElementById('balance').textContent = Math.floor(bal(user));
+  document.getElementById('casino-balance').textContent = Math.floor(bal(user));
+  document.getElementById('user-code').textContent = user.code;
+  
+  // Cards
+  document.getElementById('cards-list').innerHTML = userCards.map(c => 
+    '<div class="card-item">' +
+      '<div class="card-number">' + c.number + '</div>' +
+      '<div class="card-balance">' + Math.floor(c.balance) + ' 🖐️</div>' +
+    '</div>'
+  ).join('') || '<div class="empty">Нет карт</div>';
+  
+  // Transactions
+  const tx = await api('/api/transactions/' + user.id);
+  if (tx) {
+    document.getElementById('ops-list').innerHTML = tx.slice(-10).reverse().map(t => 
+      '<div class="op-item">' +
+        '<span class="op-icon">' + (t.type === 'transfer' ? '📤' : '📥') + '</span>' +
+        '<div class="op-info">' +
+          '<div class="op-title">' + (t.type === 'bonus' ? 'Бонус' : 'Перевод') + '</div>' +
+          '<div class="op-date">' + new Date(t.created_at).toLocaleString('ru-RU') + '</div>' +
+        '</div>' +
+        '<div class="op-amount ' + (t.type === 'bonus' || t.from_user === 'system' ? 'in' : 'out') + '">' +
+          (t.type === 'bonus' || t.from_user === 'system' ? '+' : '-') + Math.floor(t.amount) +
+        '</div>' +
+      '</div>'
+    ).join('') || '<div class="empty">Нет операций</div>';
+  }
+  
+  updateAdmin();
+}
+
+// Admin Panel
+function updateAdmin() {
+  const panel = document.getElementById('admin-panel');
+  const isAdmin = user.name === 'Vortex' || user.name === 'Roomybass' || user.badge;
+  if (isAdmin) {
+    panel.style.display = 'block';
+    const isSuperAdmin = user.name === 'Vortex' || user.name === 'Roomybass';
+    
+    let html = '<div class="admin-title">⚡ Админ панель</div>';
+    
+    if (isSuperAdmin) {
+      html += '<div style="margin-bottom:16px;padding:12px;background:rgba(245,158,11,0.1);border-radius:10px;border:1px solid var(--warning)">' +
+        '<div style="font-weight:700;margin-bottom:8px;color:var(--warning)">🔥 Супер-админ</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button class="btn btn-danger btn-small" onclick="addAllBonus()" style="width:auto">🎁 Всем +1000</button>' +
+          '<button class="btn btn-success btn-small" onclick="randomBonus()" style="width:auto">🎲 Рандом</button>' +
+        '</div></div>';
+    }
+    
+    html += '<div style="font-weight:600;margin-bottom:12px">👥 Пользователи (обновляется автоматически)</div>';
+    html += '<div id="admin-users-list"></div>';
+    panel.innerHTML = html;
+    loadAdminUsers();
+  } else {
+    panel.style.display = 'none';
+  }
+}
+  
+async function loadAdminUsers() {
+  const users = await api('/api/users');
+  const isSuperAdmin = user.name === 'Vortex' || user.name === 'Roomybass';
+  
+  if (users) {
+    const list = document.getElementById('admin-users-list');
+    if (list) {
+      list.innerHTML = users.filter(u => u.id !== user.id).map(u => 
+        '<div class="admin-user">' +
+          '<div class="admin-user-name">' + u.name + getBadge(u) + '<div style="font-size:11px;color:var(--text-dim);margin-top:4px">Код: ' + u.code + '</div></div>' +
+          '<div class="admin-buttons">' +
+            '<button class="admin-btn admin-btn-give" onclick="setBadge(\'' + u.id + '\',\'admin\')" title="⭐">⭐</button>' +
+            '<button class="admin-btn admin-btn-give" onclick="setBadge(\'' + u.id + '\',\'vortex\')" title="🔴">🔴</button>' +
+            '<button class="admin-btn admin-btn-give" onclick="setBadge(\'' + u.id + '\',\'admiral\')" title="🔵">🔵</button>' +
+            '<button class="admin-btn admin-btn-give" onclick="setBadge(\'' + u.id + '\',\'roomybass\')" title="🟢">🟢</button>' +
+            '<button class="admin-btn admin-btn-remove" onclick="setBadge(\'' + u.id + '\',\'none\')" title="✗">✗</button>' +
+            '<button class="admin-btn admin-btn-bonus" onclick="giveBonus(\'' + u.id + '\')">+100</button>' +
+          '</div>' +
+        '</div>'
+      ).join('') || '<div class="empty">Нет пользователей</div>';
+    }
+  }
+}
+
+async function setBadge(uid, type) {
+  const data = await api('/api/admin/set-badge', {
+    method: 'POST',
+    body: JSON.stringify({ userId: uid, badge: type === 'none' ? null : type })
+  });
+  if (data) {
+    const messages = {
+      'admin': '⭐ Админ галочка выдана!',
+      'vortex': '🔴✓ Vortex галочка выдана!',
+      'admiral': '🔵✓ Admiral галочка выдана!',
+      'roomybass': '🟢✓ Roomybass галочка выдана!',
+      'none': 'Галочка снята!'
+    };
+    toast(messages[type], 'success');
+    loadAdminUsers();
+  }
+}
+
+async function giveBonus(uid) {
+  const data = await api('/api/admin/bonus', {
+    method: 'POST',
+    body: JSON.stringify({ userId: uid, amount: 100 })
+  });
+  if (data) {
+    toast('+100 🖐️ пользователю', 'success');
+    loadAdminUsers();
+  }
+}
+
+async function addAllBonus() {
+  if (!confirm('Выдать ВСЕМ пользователям +1000?')) return;
+  const users = await api('/api/users');
+  if (users) {
+    for (const u of users) {
+      await api('/api/admin/bonus', {
+        method: 'POST',
+        body: JSON.stringify({ userId: u.id, amount: 1000 })
+      });
+    }
+    toast('Всем выдано +1000 🖐️', 'success');
+  }
+}
+
+async function randomBonus() {
+  const users = await api('/api/users');
+  if (users) {
+    const target = users[Math.floor(Math.random() * users.length)];
+    const amount = Math.floor(Math.random() * 5000) + 500;
+    await api('/api/admin/bonus', {
+      method: 'POST',
+      body: JSON.stringify({ userId: target.id, amount })
+    });
+    toast('🎲 ' + target.name + ' получил ' + amount + ' 🖐️', 'success');
+  }
+}
+
+// User Features (for all users) - removed unused functions
+
+// Wall
+async function updateWall() {
+  const posts = await api('/api/posts');
+  if (!posts) return;
+  
+  const usersData = await api('/api/users');
+  
+  document.getElementById('wall-posts').innerHTML = posts.map(p => {
+    const u = usersData ? usersData.find(x => x.id === p.user_id) : {};
+    return '<div class="post">' +
+      '<div class="post-header">' +
+        '<div class="post-avatar">👤</div>' +
+        '<div>' +
+          '<div class="post-user">' + p.user_name + getBadge(u || {}) + '</div>' +
+          '<div class="post-time">' + new Date(p.created_at).toLocaleString('ru-RU') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="post-text">' + p.text + '</div>' +
+      (p.image ? '<img src="' + p.image + '" class="post-image" onerror="this.style.display=\'none\'">' : '') +
+      '<div class="post-actions">' +
+        '<button class="post-action" onclick="likePost(\'' + p.id + '\')">🤍 ' + (p.likes || 0) + '</button>' +
+        '<button class="post-action" onclick="toggleComments(\'' + p.id + '\')">💬 Комменты</button>' +
+        (p.user_id === user.id ? '<button class="post-action" onclick="deletePost(\'' + p.id + '\')" style="color:var(--danger)">🗑</button>' : '') +
+      '</div>' +
+      '<div id="comments-' + p.id + '" class="comments">' +
+        '<div id="comments-list-' + p.id + '"></div>' +
+        '<div class="comment-form">' +
+          '<input class="comment-input" id="comment-input-' + p.id + '" placeholder="Комментарий...">' +
+          '<button class="btn btn-primary btn-small" onclick="addComment(\'' + p.id + '\')" style="width:auto;padding:10px 16px">➤</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('') || '<div class="empty">Нет постов</div>';
+  
+  // Load comments for each post
+  for (const p of posts) {
+    await loadComments(p.id);
+  }
+}
+
+async function loadComments(postId) {
+  const comments = await api('/api/posts/' + postId + '/comments');
+  if (comments) {
+    const list = document.getElementById('comments-list-' + postId);
+    if (list) {
+      list.innerHTML = comments.map(c => 
+        '<div class="comment">' +
+          '<div class="comment-user">' + c.user_name + getBadge({name: c.user_name, badge: c.badge}) + '</div>' +
+          '<div class="comment-text">' + c.text + '</div>' +
+        '</div>'
+      ).join('');
+    }
+  }
+}
+
+async function loadWall() {
+  await updateWall();
+}
+
+async function createPost() {
+  const txt = document.getElementById('post-text').value.trim();
+  const img = document.getElementById('post-image').value.trim();
+  if (!txt) return;
+  
+  const data = await api('/api/posts', {
+    method: 'POST',
+    body: JSON.stringify({
+      userId: user.id,
+      userName: user.name,
+      userCode: user.code,
+      text: txt,
+      image: img || null
+    })
+  });
+  
+  if (data) {
+    document.getElementById('post-text').value = '';
+    document.getElementById('post-image').value = '';
+    toast('Пост опубликован!', 'success');
+    await updateWall();
+  }
+}
+
+async function likePost(pid) {
+  const data = await api('/api/posts/' + pid + '/like', { method: 'POST' });
+  if (data) {
+    toast('❤️ Лайк!', 'success');
+    await updateWall();
+  }
+}
+
+function toggleComments(pid) {
+  const el = document.getElementById('comments-' + pid);
+  el.classList.toggle('show');
+}
+
+async function addComment(pid) {
+  const input = document.getElementById('comment-input-' + pid);
+  const txt = input.value.trim();
+  if (!txt) return;
+  
+  const data = await api('/api/comments', {
+    method: 'POST',
+    body: JSON.stringify({
+      postId: pid,
+      userId: user.id,
+      userName: user.name,
+      text: txt
+    })
+  });
+  
+  if (data) {
+    input.value = '';
+    toast('Комментарий добавлен!', 'success');
+    await loadComments(pid);
+    setTimeout(() => {
+      document.getElementById('comments-' + pid).classList.add('show');
+    }, 100);
+  }
+}
+
+async function deletePost(pid) {
+  if (!confirm('Удалить пост?')) return;
+  // Note: Need to add delete endpoint to backend
+  toast('Пост удалён (локально)', 'success');
+  await updateWall();
+}
+
+// Chat
+async function loadChats() {
+  const usersData = await api('/api/users');
+  if (!usersData) return;
+  
+  document.getElementById('chat-list').innerHTML = usersData.filter(u => u.id !== user.id).map(f => 
+    '<div class="chat-item" onclick="openChat(\'' + f.id + '\',\'' + f.name.replace(/'/g, "\\'") + '\')">' +
+      '<div class="chat-avatar">👤</div>' +
+      '<div class="chat-info">' +
+        '<div class="chat-name">' + f.name + getBadge(f) + '</div>' +
+        '<div class="chat-preview">Напишите первым</div>' +
+      '</div>' +
+    '</div>'
+  ).join('') || '<div class="empty">Нет пользователей</div>';
+}
+
+async function searchUsers(query) {
+  const usersData = await api('/api/users?search=' + encodeURIComponent(query));
+  if (!usersData) return;
+  
+  document.getElementById('search-results').innerHTML = usersData.filter(u => u.id !== user.id).map(u => 
+    '<div class="search-result">' +
+      '<div class="search-avatar">👤</div>' +
+      '<div class="search-info">' +
+        '<div class="search-name">' + u.name + getBadge(u) + '</div>' +
+        '<div class="search-code">Код: ' + u.code + '</div>' +
+      '</div>' +
+      '<button class="btn btn-primary btn-small" onclick="openChat(\'' + u.id + '\',\'' + u.name.replace(/'/g, "\\'") + '\')" style="width:auto;padding:10px 14px">💬</button>' +
+    '</div>'
+  ).join('') || '<div class="empty">Не найдено</div>';
+}
+
+function openChat(uid, name) {
+  chatTarget = { id: uid, name: name };
+  document.getElementById('chat-view-name').textContent = name;
+  document.getElementById('chat-view-code').textContent = 'Код: ' + uid;
+  document.getElementById('chat-view').classList.add('active');
+  loadMessages();
+  // Start polling for this chat
+  if (!poll) startPoll();
+}
+
+function closeChatView() {
+  document.getElementById('chat-view').classList.remove('active');
+  chatTarget = null;
+}
+
+async function loadMessages() {
+  if (!chatTarget) return;
+  
+  const msgs = await api('/api/chat/' + user.id + '/' + chatTarget.id);
+  if (!msgs) return;
+  
+  document.getElementById('chat-messages').innerHTML = msgs.map(m => 
+    '<div class="message ' + (m.from_user === user.id ? 'sent' : 'received') + '">' +
+      '<div>' + m.text + '</div>' +
+      '<div class="message-time">' + new Date(m.created_at).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) + '</div>' +
+    '</div>'
+  ).join('') || '<div class="empty" style="text-align:center;color:var(--text-dim);margin-top:40px">Начните переписку</div>';
+  
+  setTimeout(() => {
+    const el = document.getElementById('chat-messages');
+    el.scrollTop = el.scrollHeight;
+  }, 50);
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const txt = input.value.trim();
+  if (!txt || !chatTarget) return;
+  
+  const data = await api('/api/chat', {
+    method: 'POST',
+    body: JSON.stringify({
+      fromUser: user.id,
+      toUser: chatTarget.id,
+      text: txt
+    })
+  });
+  
+  if (data) {
+    input.value = '';
+    await loadMessages();
+  }
+}
+
+// Global Chat
+async function loadGlobalChat() {
+  const msgs = await api('/api/global-chat');
+  if (!msgs) return;
+  
+  const usersData = await api('/api/users');
+  
+  document.getElementById('global-chat-messages').innerHTML = msgs.slice(-50).map(m => {
+    const u = usersData ? usersData.find(x => x.id === m.user_id) : {};
+    const isMe = m.user_id === user.id;
+    return '<div class="message ' + (isMe ? 'sent' : 'received') + '">' +
+      (!isMe ? '<div style="font-size:12px;font-weight:600;margin-bottom:4px;opacity:0.8">' + (m.user_name || 'Unknown') + getBadge(u||{}) + '</div>' : '') +
+      '<div>' + m.text + '</div>' +
+      (m.media ? '<div class="message-media">' + m.media + '</div>' : '') +
+      '<div class="message-time">' + new Date(m.created_at).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) + '</div>' +
+    '</div>';
+  }).join('') || '<div class="empty" style="text-align:center;color:var(--text-dim);margin-top:40px">Начните общение в общем чате!</div>';
+  
+  setTimeout(() => {
+    const el = document.getElementById('global-chat-messages');
+    el.scrollTop = el.scrollHeight;
+  }, 50);
+}
+
+async function sendGlobalMessage() {
+  const input = document.getElementById('global-chat-input');
+  const txt = input.value.trim();
+  if (!txt) return;
+  
+  const data = await api('/api/global-chat', {
+    method: 'POST',
+    body: JSON.stringify({
+      userId: user.id,
+      userName: user.name,
+      userCode: user.code,
+      text: txt
+    })
+  });
+  
+  if (data) {
+    input.value = '';
+    await loadGlobalChat();
+  }
+}
+
+function sendGlobalMedia(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const media = type === 'image' 
+      ? '<img src="' + e.target.result + '">'
+      : '<video src="' + e.target.result + '" controls></video>';
+    
+    const data = await api('/api/global-chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        userId: user.id,
+        userName: user.name,
+        userCode: user.code,
+        text: '',
+        media: media
+      })
+    });
+    
+    if (data) {
+      await loadGlobalChat();
+      toast('Медиа отправлено!', 'success');
+    }
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+// Modal
+function openModal(id) {
+  document.getElementById(id + '-modal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id + '-modal').classList.remove('active');
+}
+
+// Cards & Transfer
+async function createCard() {
+  const data = await api('/api/cards', {
+    method: 'POST',
+    body: JSON.stringify({ userId: user.id })
+  });
+  if (data) {
+    userCards.push(data);
+    user.cards = userCards;
+    toast('Карта создана! ✨', 'success');
+    await updateAll();
+  }
+}
+
+async function doTransfer() {
+  const to = document.getElementById('transfer-to').value.trim();
+  const amt = parseInt(document.getElementById('transfer-amount').value);
+  
+  if (!to || !amt || amt <= 0) {
+    toast('Заполните все поля', 'error');
+    return;
+  }
+  
+  // Find recipient
+  const allUsers = await api('/api/users');
+  const rcpt = allUsers ? allUsers.find(u => u.code === to) : null;
+  
+  if (!rcpt) {
+    toast('Пользователь не найден', 'error');
+    return;
+  }
+  
+  const card = userCards[0];
+  if (!card || card.balance < amt) {
+    toast('Недостаточно средств', 'error');
+    return;
+  }
+  
+  const data = await api('/api/transfer', {
+    method: 'POST',
+    body: JSON.stringify({
+      fromUser: user.id,
+      toUser: rcpt.id,
+      amount: amt,
+      cardId: card.id
+    })
+  });
+  
+  if (data) {
+    closeModal('transfer');
+    document.getElementById('transfer-to').value = '';
+    document.getElementById('transfer-amount').value = '';
+    await updateAll();
+    toast('Перевод выполнен! ✅', 'success');
+  }
+}
+
+// Casino (client-side random, server tracks)
+async function spin(cost) {
+  if (bal(user) < cost) {
+    toast('Недостаточно 🖐️', 'error');
+    return;
+  }
+  
+  const symbols = ['🍒', '🍋', '🍇', '🍉', '7️⃣'];
+  const result = [
+    symbols[Math.floor(Math.random() * 5)],
+    symbols[Math.floor(Math.random() * 5)],
+    symbols[Math.floor(Math.random() * 5)]
+  ];
+  
+  document.getElementById('slot1').textContent = result[0];
+  document.getElementById('slot2').textContent = result[1];
+  document.getElementById('slot3').textContent = result[2];
+  
+  let win = 0;
+  if (result[0] === result[1] && result[1] === result[2]) {
+    if (result[0] === '7️⃣') win = cost * 100;
+    else if (result[0] === '🍇') win = cost * 20;
+    else if (result[0] === '🍋') win = cost * 10;
+    else win = cost * 5;
+  } else if (result[0] === result[1] || result[1] === result[2] || result[0] === result[2]) {
+    win = Math.floor(cost * 1.5);
+  }
+  
+  const resEl = document.getElementById('slot-result');
+  if (win > 0) {
+    resEl.textContent = '+' + win + ' 🖐️! 🎉';
+    resEl.style.color = 'var(--success)';
+  } else {
+    resEl.textContent = '😢 Попробуй ещё';
+    resEl.style.color = 'var(--danger)';
+  }
+  
+  // Update balance on server
+  await api('/api/casino/bet', {
+    method: 'POST',
+    body: JSON.stringify({
+      userId: user.id,
+      amount: cost,
+      game: 'slots',
+      win: win > 0,
+      winAmount: win
+    })
+  });
+  
+  await updateAll();
+}
+
+async function playGame(type) {
+  const area = document.getElementById('game-area');
+  let html = '';
+  
+  if (type === 'coin') {
+    html = '<div style="text-align:center">' +
+      '<p style="margin-bottom:16px;font-size:16px">Орел или Решка? (10 🖐️)</p>' +
+      '<div style="display:flex;gap:12px;justify-content:center">' +
+        '<button class="btn btn-success btn-small" onclick="playCoin(\'орел\')" style="width:auto;padding:14px 24px;font-size:15px">🦅 Орел</button>' +
+        '<button class="btn btn-primary btn-small" onclick="playCoin(\'решка\')" style="width:auto;padding:14px 24px;font-size:15px">🪙 Решка</button>' +
+      '</div>' +
+      '<div id="game-result" style="margin-top:20px;font-size:18px;font-weight:700;min-height:28px"></div>' +
+    '</div>';
+  } else if (type === 'dice') {
+    html = '<div style="text-align:center">' +
+      '<p style="margin-bottom:16px;font-size:16px">Угадай число 1-6 (10 🖐️)</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:180px;margin:0 auto">' +
+        [1,2,3,4,5,6].map(n => '<button class="btn btn-success btn-small" onclick="playDice(' + n + ')" style="padding:16px;font-size:18px">' + n + '</button>').join('') +
+      '</div>' +
+      '<div id="game-result" style="margin-top:20px;font-size:18px;font-weight:700;min-height:28px"></div>' +
+    '</div>';
+  } else if (type === 'guess') {
+    html = '<div style="text-align:center">' +
+      '<p style="margin-bottom:16px;font-size:16px">Угадай число 1-10 (10 🖐️)</p>' +
+      '<input type="number" id="guess-num" min="1" max="10" style="padding:14px;border-radius:10px;border:2px solid var(--border);background:var(--bg-sec);color:var(--text);width:100px;text-align:center;font-size:18px;margin-bottom:14px">' +
+      '<br>' +
+      '<button class="btn btn-primary" onclick="playGuess()" style="margin-top:8px">Угадать</button>' +
+      '<div id="game-result" style="margin-top:20px;font-size:18px;font-weight:700;min-height:28px"></div>' +
+    '</div>';
+  } else if (type === 'color') {
+    html = '<div style="text-align:center">' +
+      '<p style="margin-bottom:16px;font-size:16px">Угадай цвет (10 🖐️)</p>' +
+      '<div style="display:flex;gap:12px;justify-content:center">' +
+        '<button class="btn btn-danger btn-small" onclick="playColor(\'red\')" style="width:auto;padding:14px 24px;font-size:20px">🔴</button>' +
+        '<button class="btn btn-success btn-small" onclick="playColor(\'green\')" style="width:auto;padding:14px 24px;font-size:20px">🟢</button>' +
+        '<button class="btn btn-primary btn-small" onclick="playColor(\'purple\')" style="width:auto;padding:14px 24px;font-size:20px">🟣</button>' +
+      '</div>' +
+      '<div id="game-result" style="margin-top:20px;font-size:18px;font-weight:700;min-height:28px"></div>' +
+    '</div>';
+  }
+  
+  area.innerHTML = html;
+}
+
+async function playCoin(choice) {
+  const cost = 10;
+  if (bal(user) < cost) {
+    toast('Недостаточно 🖐️', 'error');
+    return;
+  }
+  
+  const result = Math.random() < 0.5 ? 'орел' : 'решка';
+  const win = choice === result;
+  const winAmount = win ? 20 : 0;
+  const resEl = document.getElementById('game-result');
+  
+  resEl.textContent = win ? '+20 🖐️! 🎉' : '-10 🖐️ 😢';
+  resEl.style.color = win ? 'var(--success)' : 'var(--danger)';
+  
+  await api('/api/casino/bet', {
+    method: 'POST',
+    body: JSON.stringify({ userId: user.id, amount: cost, game: 'coin', win, winAmount })
+  });
+  
+  await updateAll();
+}
+
+async function playDice(num) {
+  const cost = 10;
+  if (bal(user) < cost) {
+    toast('Недостаточно 🖐️', 'error');
+    return;
+  }
+  
+  const result = Math.floor(Math.random() * 6) + 1;
+  const win = num === result;
+  const winAmount = win ? 50 : 0;
+  const resEl = document.getElementById('game-result');
+  
+  resEl.textContent = win ? '+50 🖐️! 🎉' : '-10 🖐️ 😢';
+  resEl.style.color = win ? 'var(--success)' : 'var(--danger)';
+  
+  await api('/api/casino/bet', {
+    method: 'POST',
+    body: JSON.stringify({ userId: user.id, amount: cost, game: 'dice', win, winAmount })
+  });
+  
+  await updateAll();
+}
+
+async function playGuess() {
+  const cost = 10;
+  if (bal(user) < cost) {
+    toast('Недостаточно 🖐️', 'error');
+    return;
+  }
+  
+  const num = parseInt(document.getElementById('guess-num').value);
+  const result = Math.floor(Math.random() * 10) + 1;
+  const win = num === result;
+  const winAmount = win ? 100 : 0;
+  const resEl = document.getElementById('game-result');
+  
+  resEl.textContent = win ? '+100 🖐️! 🎉' : '-10 🖐️ 😢 (было ' + result + ')';
+  resEl.style.color = win ? 'var(--success)' : 'var(--danger)';
+  
+  await api('/api/casino/bet', {
+    method: 'POST',
+    body: JSON.stringify({ userId: user.id, amount: cost, game: 'guess', win, winAmount })
+  });
+  
+  await updateAll();
+}
+
+async function playColor(choice) {
+  const cost = 10;
+  if (bal(user) < cost) {
+    toast('Недостаточно 🖐️', 'error');
+    return;
+  }
+  
+  const colors = ['red', 'green', 'purple'];
+  const result = colors[Math.floor(Math.random() * 3)];
+  const win = choice === result;
+  const winAmount = win ? 30 : 0;
+  const resEl = document.getElementById('game-result');
+  
+  resEl.textContent = win ? '+30 🖐️! 🎉' : '-10 🖐️ 😢';
+  resEl.style.color = win ? 'var(--success)' : 'var(--danger)';
+  
+  await api('/api/casino/bet', {
+    method: 'POST',
+    body: JSON.stringify({ userId: user.id, amount: cost, game: 'color', win, winAmount })
+  });
+  
+  await updateAll();
+}
+
+// Polling
+function startPoll() {
+  if (poll) clearInterval(poll);
+  poll = setInterval(async () => {
+    if (chatTarget) await loadMessages();
+    await updateWall();
+    if (user && (user.name === 'Vortex' || user.name === 'Roomybass')) {
+      loadAdminUsers();
+    }
+    // Обновляем глобальный чат если открыт
+    const globalSection = document.getElementById('global-chat-section');
+    if (globalSection && globalSection.style.display === 'block') {
+      await loadGlobalChat();
+    }
+    // Обновляем баланс
+    if (user) await loadUserCards();
+  }, 2000);
+}
+
+function stopPoll() {
+  if (poll) {
+    clearInterval(poll);
+    poll = null;
+  }
+}
+
+// Modal helpers
+function openModal(id) {
+  document.getElementById(id + '-modal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id + '-modal').classList.remove('active');
+}
+</script>
+</body>
+</html>    
